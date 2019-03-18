@@ -34,9 +34,9 @@ A few simple rules for choosing the right partition:
 * There are **85 nodes** for defq, each with 64 cores, and 256 GB Memory 
 
 
-**sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources, or GPU jobs. Unless otherwise specified these nodes run using Centos 6. There are three types of sched_mem nodes:
+**sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources. Unless otherwise specified these nodes run using Centos 6. There are three types of sched_mem nodes:
 * sched_mem4TB has **1 node** which has 4 TB of Memory, and 320 cores.  
-* sched_mem1TB has **26 nodes** for defq, each with 40 cores, and 1 TB Memory 
+* sched_mem1TB has **26 nodes** for defq, each with 40 cores, and 1 TB Memory. These can also be used to complete GPU jobs, each node has 3 GPU. 
 * sched_mem1TB_centos7 has **13 nodes** for defq, each with 64 cores, and 1TB Memory 
 
 
