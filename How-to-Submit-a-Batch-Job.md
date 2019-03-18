@@ -46,14 +46,16 @@ The easiest way to submit a job is to create a shell script and submit it with t
 
 ` [username@c3ddb01@mit.edu/]$ sbatch myscript.sh`
 
-Job submission scripts should have the following format **(Note: these are the minimum parameters to run a job, to specify further options see chart here)**:
+Job submission scripts should have the following format **(Note: these are the minimum parameters to run a job, to specify further options see chart below)**:
 
 >           #!/bin/bash
->           #
+>           
 >           #Select which kind of nodes will be used for job 
 >           #SBATCH -p defq
+>
 >           #Output file
 >           #SBATCH -o slurm.%N.%j.out
+>
 >           #Error/log file
 >           #SBATCH -e slurm.%N.%j.err
 >
@@ -64,9 +66,7 @@ Job submission scripts should have the following format **(Note: these are the m
 
 Where **SBATCH** is always at the top, after *#!/bin/bash*. Make sure that any modules needed for your job are loaded at the beginning of the script. 
 
-Additionally, [here](http://www.ceci-hpc.be/scriptgen.html) is a resource for generating slurm headers for your scripts.
-
-If you need to cancel a job use the command **scancel** and specify either the jobid or the user
+If you need to cancel a job use the command **scancel** and specify either the jobid or the username (to cancel all jobs for a specific user)
 
 ` [username@c3ddb01@mit.edu/]$ scancel <jobid>`
 
