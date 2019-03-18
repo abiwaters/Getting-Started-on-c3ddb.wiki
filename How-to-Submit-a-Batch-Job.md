@@ -1,10 +1,10 @@
-# **How c3ddb Schedules Jobs**
+_**How c3ddb Schedules Jobs**_
 
 [SLURM](https://support.ceci-hpc.be/doc/_contents/QuickStart/SubmittingJobs/SlurmTutorial.html) is used to help allocate resources for submitted jobs on the cluster. Jobs that require less resources, and take less time, may be scheduled quicker than jobs that are more resource intensive. Your job will not start until all requested resources are available, so it is important to only request the memory, CPU, etc., that is necessary to complete the job. 
 
 `--help` provides a brief summary of options. Note that the command options are all case sensitive.
 
-# **Resources**
+_**Resources**_
 
 **sinfo** will return an overview of the resources offered by the cluster, while the **squeue** command shows to which jobs those resources are currently allocated. **sinfo** lists the partitions, or compute nodes, dedicated to different computing needs
 
@@ -33,7 +33,7 @@ A few simple rules for choosing the right partition:
 
 **sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources. Unless otherwise specified these nodes run using Centos 6. 
 
-# **Monitoring Job Progress**
+_**Monitoring Job Progress**_
 
 **sacct** is used to report job or job step accounting information about active or completed jobs
 
@@ -44,7 +44,7 @@ A few simple rules for choosing the right partition:
 >        1234567      MyJob2019   defq     northeast+     32    RUNNING      0:0
 
 
-# **Creating a Job Script**
+_**Creating a Job Script**_
 
 A job consists of two parts: resource requests and job steps. Resource requests define a number of CPUs, computing expected duration, amounts of RAM or disk space, etc. Job steps describe tasks that must be done, software which must be run.
 
@@ -72,9 +72,13 @@ Job submission scripts should have the following format **(Note: these are the m
 
 Where **SBATCH** is always at the top, after *#!/bin/bash*. Make sure that any modules needed for your job are loaded at the beginning of the script. 
 
-If you need to cancel a job use the command **scancel** and specify either the jobid or the username (to cancel all jobs for a specific user)
+_**Canceling a Job**_
 
-` [username@c3ddb01@mit.edu/]$ scancel <jobid>`
+If you need to cancel a job use the command **scancel** and specify either the job id number, job name, or the username (to cancel all jobs for a specific user)
+
+` [username@c3ddb01@mit.edu/]$ scancel 1234567`
+` [username@c3ddb01@mit.edu/]$ scancel --name=MyJob2019`
+` [username@c3ddb01@mit.edu/]$ scancel --user=MyName`
 
 
 _SBATCH Options_
