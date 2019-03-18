@@ -27,11 +27,18 @@ This is an example of the available nodes on c3ddb. When submitting a job, you w
 
 A few simple rules for choosing the right partition:
 
-**quicktest** is for running test scripts that do no exceed 15 min. It can be helpful to test job submission scripts here so larger nodes are not used for troubleshooting. 
+**quicktest** is for running test scripts that do no exceed 15 min. It can be helpful to test job submission scripts here so larger nodes are not used for troubleshooting.
+* There are **4 nodes** for quicktest, each with 64 cores, and 256 GB Memory 
 
 **defq** is the partition used for most jobs. The _idle_ nodes are not in use, and therefore available for job submission. Be mindful of what resources are available when requesting jobs. If you request more nodes than are currently available, your job will only be started once all resources are idle. 
+* There are **85 nodes** for defq, each with 64 cores, and 256 GB Memory 
 
-**sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources. Unless otherwise specified these nodes run using Centos 6. 
+
+**sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources, or GPU jobs. Unless otherwise specified these nodes run using Centos 6. There are three types of sched_mem nodes:
+* sched_mem4TB has **1 node** which has 4 TB of Memory, and 320 cores.  
+* sched_mem1TB has **26 nodes** for defq, each with 40 cores, and 1 TB Memory 
+* sched_mem1TB_centos7 has **13 nodes** for defq, each with 64 cores, and 1TB Memory 
+
 
 _**Monitoring Job Progress**_
 
@@ -70,7 +77,7 @@ Job submission scripts should have the following format **(Note: these are the m
 
 
 
-Where **SBATCH** is always at the top, after *#!/bin/bash*. Make sure that any modules needed for your job are loaded at the beginning of the script. 
+Where *#!/bin/bash* is always at the top, followed by **SBATCH** options for best organization. Make sure that any modules needed for your job are loaded after SBATCH options and before any job commands are issued. 
 
 _**Canceling a Job**_
 
@@ -85,6 +92,6 @@ If you need to cancel a job use the command **scancel** and specify either the j
 
 _SBATCH Options_
 
-![](https://github.com/abiwaters/test/blob/master/sbatch_command.png)
+![](https://github.com/abiwaters/Getting-Started-on-c3ddb/blob/master/sbatch_command_3_18_19.png)
 
  
