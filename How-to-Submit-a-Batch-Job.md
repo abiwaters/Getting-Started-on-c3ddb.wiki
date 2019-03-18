@@ -77,7 +77,9 @@ _**Canceling a Job**_
 If you need to cancel a job use the command **scancel** and specify either the job id number, job name, or the username (to cancel all jobs for a specific user)
 
 ` [username@c3ddb01@mit.edu/]$ scancel 1234567`
+
 ` [username@c3ddb01@mit.edu/]$ scancel --name=MyJob2019`
+
 ` [username@c3ddb01@mit.edu/]$ scancel --user=MyName`
 
 
