@@ -1,10 +1,12 @@
-**How to Submit an Interactive Job using [SLURM](https://support.ceci-hpc.be/doc/_contents/QuickStart/SubmittingJobs/SlurmTutorial.html)**
+# **How c3ddb Schedules Jobs**
 
-SLURM is used to help allocate resources for submitted jobs on the cluster. Jobs that require less resources, and take less time, may be scheduled quicker than jobs that are more resource intensive. Your job will not start until all requested resources are available, so it is important to only request the memory, CPU, etc., that is necessary to complete the job. 
+[SLURM](https://support.ceci-hpc.be/doc/_contents/QuickStart/SubmittingJobs/SlurmTutorial.html) is used to help allocate resources for submitted jobs on the cluster. Jobs that require less resources, and take less time, may be scheduled quicker than jobs that are more resource intensive. Your job will not start until all requested resources are available, so it is important to only request the memory, CPU, etc., that is necessary to complete the job. 
 
 `--help` provides a brief summary of options. Note that the command options are all case sensitive.
 
-* **sinfo** will return an overview of the resources offered by the cluster, while the **squeue** command shows to which jobs those resources are currently allocated. **sinfo** lists the partitions, or compute nodes, dedicated to different computing needs
+# **Resources**
+
+**sinfo** will return an overview of the resources offered by the cluster, while the **squeue** command shows to which jobs those resources are currently allocated. **sinfo** lists the partitions, or compute nodes, dedicated to different computing needs
 
 ` [username@c3ddb01@mit.edu/]$ sinfo`
 
@@ -31,14 +33,18 @@ A few simple rules for choosing the right partition:
 
 **sched_mem** nodes are for jobs which require a large amount of RAM (or Main Memory) resources. Unless otherwise specified these nodes run using Centos 6. 
 
-* **sacct** is used to report job or job step accounting information about active or completed jobs
+# **Monitoring Job Progress**
+
+**sacct** is used to report job or job step accounting information about active or completed jobs
 
 ` [username@c3ddb01@mit.edu/]$ sacct`
 
 >            JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
 >        ------------ ---------- ---------- ---------- ---------- ---------- --------
+>        1234567      MyJob2019   defq     northeast+     32    RUNNING      0:0
 
-_Creating a Job_
+
+# **Creating a Job Script**
 
 A job consists of two parts: resource requests and job steps. Resource requests define a number of CPUs, computing expected duration, amounts of RAM or disk space, etc. Job steps describe tasks that must be done, software which must be run.
 
